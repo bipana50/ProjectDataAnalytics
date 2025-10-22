@@ -219,5 +219,20 @@ for (col in numerical_columns) {
 }
 par(mfrow = c(1, 1))
 
+# Log transform skewed ones safely
+to_log <- c("Cl02_pN_pos", "Cl03_Size_.mm.", "I01_ER_2007", "I02_PR_2007", "I06_CMYC_2007", "I11_P53_2007")
+
+for (col in to_log) {
+  data_imputed[[col]] <- log1p(data_imputed[[col]])
+}
+
+# Standardize all numeric variables
+data_imputed[numerical_columns] <- scale(data_imputed[numerical_columns])
+
+# Check result
+summary(data_imputed[numerical_columns])
+
+apply(data_imputed[numerical_columns], 2, sd)
+
 
 
